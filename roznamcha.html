@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<title>Roznamcha — Jai Devi Handloom</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 84px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top, 12px) + 14px) 14px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.18);
+  }
+  .hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-title { margin: 0; font-size: 21px; font-weight: 900; }
+  .hdr-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+  .hbtn {
+    border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14);
+    color: #fff; border-radius: 10px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .hbtn.green { background: #16a34a; border-color: #86efac; }
+  .hbtn.sky { background: #0284c7; border-color: #7dd3fc; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 12px 14px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .tabs3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: #e2e8f0; padding: 4px; border-radius: 13px; margin-bottom: 12px;
+  }
+  .tbtn {
+    border: none; background: transparent; padding: 9px 6px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 800; color: #475569; cursor: pointer;
+  }
+  .tbtn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .date-bar {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .date-bar input[type="date"] { width: auto; flex: 1; min-width: 140px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 13px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .panel-title {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13.5px; font-weight: 800; color: var(--primary); margin: 0 0 10px; gap: 6px;
+  }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  input, select, textarea {
+    width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 10px;
+    font-size: 13px; background: #fff; color: var(--text); font-family: inherit;
+  }
+  .btn {
+    border: none; border-radius: 11px; padding: 9px 12px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-p { background: var(--primary); color: #fff; }
+  .btn-s { background: var(--success); color: #fff; }
+  .btn-d { background: var(--danger); color: #fff; }
+  .btn-w { background: var(--warn); color: #fff; }
+  .btn-o { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+  .btn-xs { padding: 5px 8px; font-size: 11px; border-radius: 8px; }
+  .btn-block { width: 100%; }
+  .row-item {
+    border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; margin-bottom: 7px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 12.5px; background: #f8fafc;
+  }
+  .sum-line {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 0; border-top: 1px dashed var(--border); font-size: 13px; font-weight: 700;
+  }
+  .sum-total { font-size: 15px; font-weight: 900; color: var(--primary); }
+  .recon {
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--border);
+  }
+  .recon.ok { background: var(--success-bg); border-color: #86efac; color: #14532d; }
+  .recon.bad { background: var(--warn-bg); border-color: #fde68a; color: #78350f; }
+  .recon.closed { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+  .order-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 12px; margin-bottom: 10px;
+  }
+  .order-card.paid { border-left: 5px solid var(--success); background: #f8fafc; }
+  .order-card.pending { border-left: 5px solid var(--warn); }
+  .pill {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  }
+  .pill.paid { background: var(--success); color: #fff; }
+  .pill.pending { background: var(--warn); color: #fff; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .stat small { display: block; font-size: 10px; font-weight: 800; color: var(--muted); }
+  .stat strong { font-size: 15px; color: var(--primary); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; color: var(--primary); }
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 4px calc(env(safe-area-inset-bottom, 6px) + 4px); z-index: 35;
+  }
+  .nbtn {
+    border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer; padding: 4px;
+  }
+  .nbtn.active { color: var(--primary); }
+  .backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 60;
+  }
+  .backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 16px; }
+  .fg { margin-bottom: 9px; }
+  .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .calc-screen { background: #0f172a; color: #fff; border-radius: 12px; padding: 12px; text-align: right; margin-bottom: 9px; font-family: ui-monospace, monospace; }
+  .calc-expr { font-size: 12px; color: #94a3b8; min-height: 16px; }
+  .calc-val { font-size: 25px; font-weight: 800; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .ckey { border: 1px solid var(--border); background: #f8fafc; border-radius: 10px; padding: 12px 6px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .ckey.op { background: #eff6ff; color: var(--primary); }
+  .ckey.clr { background: var(--danger-bg); color: var(--danger); }
+  .ckey.eq { background: var(--primary); color: #fff; }
+  .toast {
+    position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff;
+    padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; z-index: 80;
+  }
+  .toast.show { display: block; }
+  .empty { text-align: center; color: var(--muted); font-size: 12.5px; padding: 14px 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-row">
+    <h1 class="brand-title">Roznamcha — Jai Devi Handloom</h1>
+    <div class="hdr-actions">
+      <button type="button" class="hbtn sky" onclick="openCalc()">🧮 Calc</button>
+      <button type="button" class="hbtn green" onclick="exportBackup()">💾 Backup</button>
+      <button type="button" class="hbtn" onclick="document.getElementById('impBackup').click()">📂 Restore</button>
+      <input type="file" id="impBackup" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs3">
+    <button type="button" class="tbtn active" data-tab="daily" onclick="switchTab('daily')">📒 Daily Sheet</button>
+    <button type="button" class="tbtn" data-tab="orders" onclick="switchTab('orders')">📦 Order Book</button>
+    <button type="button" class="tbtn" data-tab="reports" onclick="switchTab('reports')">📊 Reports</button>
+  </div>
+
+  <!-- DAILY SHEET -->
+  <section id="sec-daily" class="section active">
+    <div class="date-bar">
+      <button type="button" class="btn btn-o btn-xs" onclick="shiftDate(-1)">◀</button>
+      <input type="date" id="curDate" onchange="renderAll()">
+      <button type="button" class="btn btn-o btn-xs" onclick="shiftDate(1)">▶</button>
+      <button type="button" class="btn btn-p btn-xs" onclick="setToday()">Today</button>
+      <span id="dayLockTag" class="pill pending" style="display:none;">🔒 Closed</span>
+    </div>
+
+    <div class="recon bad" id="reconBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong id="reconTitle">Checking balance...</strong>
+          <div id="reconSub" style="font-size:12px;margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-s btn-sm" id="closeDayBtn" onclick="closeDaySheet()">🔒 Close Day's Sheet</button>
+          <button type="button" class="btn btn-w btn-sm" id="reopenDayBtn" style="display:none;" onclick="reopenDaySheet()">🔓 Re-open Day</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- LEFT: OPENING CASH + SALES -->
+      <div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>🏦 Opening Cash in Drawer</span>
+            <button type="button" class="btn btn-o btn-xs" id="resetOpenBtn" onclick="resetOpeningAuto()">Reset Auto</button>
+          </div>
+          <div class="g2" style="align-items:center;">
+            <input type="number" id="openingCashInput" min="0" step="1" placeholder="0" oninput="onOpeningInput()">
+            <div id="openingHint" style="font-size:11.5px;color:var(--muted);">Auto from previous day</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>🟢 Today's Sales</span>
+            <button type="button" class="btn btn-s btn-xs" id="addSaleBtn" onclick="openEntryModal('sale')">+ Add Sale</button>
+          </div>
+          <div id="salesList"></div>
+          <div class="sum-line"><span>Opening Cash in Drawer</span><span id="sumOpenCash">₹0</span></div>
+          <div class="sum-line"><span>Today's Sales Total</span><span id="sumSales">₹0</span></div>
+          <div class="sum-line sum-total"><span>Left Side Total</span><span id="sumLeft">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPENSES + ONLINE/UPI + CLOSING CASH -->
+      <div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>🟠 Today's Expenses</span>
+            <button type="button" class="btn btn-w btn-xs" id="addExpBtn" onclick="openEntryModal('expense')">+ Add Expense</button>
+          </div>
+          <div id="expensesList"></div>
+          <div class="sum-line"><span>Expenses Total</span><span id="sumExp">₹0</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>💳 Online / UPI & Closing Cash</span></div>
+          <div class="fg">
+            <label>📲 Online / UPI Payments Received (₹)</label>
+            <input type="number" id="onlineCashInput" min="0" step="1" placeholder="0" oninput="onCashAdjustInput()">
+          </div>
+          <div class="fg">
+            <label>💵 Closing Cash in Drawer (₹)</label>
+            <input type="number" id="closingCashInput" min="0" step="1" placeholder="0" oninput="onCashAdjustInput()">
+          </div>
+          <div class="sum-line"><span>Expenses</span><span id="sumExp2">₹0</span></div>
+          <div class="sum-line"><span>Online / UPI Received</span><span id="sumOnline">₹0</span></div>
+          <div class="sum-line"><span>Closing Cash in Drawer</span><span id="sumCloseCash">₹0</span></div>
+          <div class="sum-line sum-total"><span>Right Side Total</span><span id="sumRight">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER BOOK -->
+  <section id="sec-orders" class="section">
+    <div class="panel">
+      <div class="panel-title">
+        <span>📦 Customer Order Book</span>
+        <button type="button" class="btn btn-p btn-xs" onclick="openOrderModal()">+ New Order</button>
+      </div>
+      <div class="g2">
+        <input id="ordSearch" placeholder="Search order #, customer, item..." oninput="renderOrders()">
+        <select id="ordFilter" onchange="renderOrders()">
+          <option value="all">All Orders</option>
+          <option value="pending">Pending Balance</option>
+          <option value="paid">Full Paid</option>
+        </select>
+      </div>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="sec-reports" class="section">
+    <div class="stats3">
+      <div class="stat"><small>TODAY SALES</small><strong id="repToday">₹0</strong></div>
+      <div class="stat"><small>7-DAY SALES</small><strong id="repWeek">₹0</strong></div>
+      <div class="stat"><small>MONTH SALES</small><strong id="repMonth">₹0</strong></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>📅 Day-by-Day Cashbook History</span></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Opening</th><th>Sales</th><th>Expenses</th><th>Online/UPI</th><th>Closing</th><th>Status</th></tr>
+          </thead>
+          <tbody id="repBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button type="button" class="nbtn active" data-tab="daily" onclick="switchTab('daily')"><span>📒</span>Daily</button>
+  <button type="button" class="nbtn" data-tab="orders" onclick="switchTab('orders')"><span>📦</span>Orders</button>
+  <button type="button" class="nbtn" data-tab="reports" onclick="switchTab('reports')"><span>📊</span>Reports</button>
+</nav>
+
+<!-- SALE / EXPENSE MODAL -->
+<div class="backdrop" id="entryModal">
+  <div class="modal">
+    <h3 id="entryTitle" style="margin:0 0 10px;color:var(--primary);">Add Entry</h3>
+    <input type="hidden" id="entryType">
+    <input type="hidden" id="entryEditId">
+    <div class="fg"><label>Item / Description *</label><input id="entryName" placeholder="e.g. Velvet Curtain 7ft or Tea"></div>
+    <div class="g2">
+      <div class="fg"><label>Qty / Pcs</label><input id="entryQty" type="number" min="1" value="1"></div>
+      <div class="fg"><label>Amount (₹) *</label><input id="entryAmt" type="number" min="1" step="1"></div>
+    </div>
+    <div class="g2">
+      <button type="button" class="btn btn-o" onclick="closeM('entryModal')">Cancel</button>
+      <button type="button" class="btn btn-p" onclick="saveEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="backdrop" id="orderModal">
+  <div class="modal">
+    <h3 id="orderTitle" style="margin:0 0 10px;color:var(--primary);">New Order</h3>
+    <input type="hidden" id="orderEditId">
+    <div class="g2">
+      <div class="fg"><label>Order Number *</label><input id="ordNo" placeholder="ORD-101"></div>
+      <div class="fg"><label>Customer Name *</label><input id="ordCust" placeholder="Customer A"></div>
+    </div>
+    <div class="fg"><label>Ordered Items *</label><input id="ordItem" placeholder="e.g. 6x King Mattress, 12x Curtains"></div>
+    <div class="g2">
+      <div class="fg"><label>Total Amount (₹) *</label><input id="ordTotal" type="number" min="1"></div>
+      <div class="fg"><label>Advance Paid (₹)</label><input id="ordAdv" type="number" min="0" value="0"></div>
+    </div>
+    <div class="g2">
+      <button type="button" class="btn btn-o" onclick="closeM('orderModal')">Cancel</button>
+      <button type="button" class="btn btn-p" onclick="saveOrder()">Save Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR MODAL -->
+<div class="backdrop" id="calcModal">
+  <div class="modal" style="max-width:340px;">
+    <div class="panel-title"><span>🧮 Calculator</span><button type="button" class="btn btn-o btn-xs" onclick="copyCalc()">📋 Copy</button></div>
+    <div class="calc-screen"><div class="calc-expr" id="cExpr"></div><div class="calc-val" id="cVal">0</div></div>
+    <div class="calc-grid">
+      <button type="button" class="ckey clr" onclick="cClr()">C</button><button type="button" class="ckey op" onclick="cBack()">⌫</button><button type="button" class="ckey op" onclick="cIn('%')">%</button><button type="button" class="ckey op" onclick="cIn('/')">÷</button>
+      <button type="button" class="ckey" onclick="cIn('7')">7</button><button type="button" class="ckey" onclick="cIn('8')">8</button><button type="button" class="ckey" onclick="cIn('9')">9</button><button type="button" class="ckey op" onclick="cIn('*')">×</button>
+      <button type="button" class="ckey" onclick="cIn('4')">4</button><button type="button" class="ckey" onclick="cIn('5')">5</button><button type="button" class="ckey" onclick="cIn('6')">6</button><button type="button" class="ckey op" onclick="cIn('-')">−</button>
+      <button type="button" class="ckey" onclick="cIn('1')">1</button><button type="button" class="ckey" onclick="cIn('2')">2</button><button type="button" class="ckey" onclick="cIn('3')">3</button><button type="button" class="ckey op" onclick="cIn('+')">+</button>
+      <button type="button" class="ckey" onclick="cIn('00')">00</button><button type="button" class="ckey" onclick="cIn('0')">0</button><button type="button" class="ckey" onclick="cIn('.')">.</button><button type="button" class="ckey eq" onclick="cEq()">=</button>
+    </div>
+    <button type="button" class="btn btn-o btn-block" style="margin-top:10px;" onclick="closeM('calcModal')">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'roznamcha_jdh_v1';
+const todayStr = () => new Date().toISOString().slice(0, 10);
+
+function defaultState() {
+  const t = todayStr();
+  return {
+    days: {
+      [t]: {
+        sales: [{ id: 's1', name: 'Ortho Double Mattress', qty: 1, amt: 8500 }],
+        expenses: [{ id: 'e1', name: 'Shop Tea & Snacks', qty: 1, amt: 120 }],
+        onlineCash: 3500,
+        closingCash: 4880,
+        openingOverride: null,
+        closed: false
+      }
+    },
+    orders: [
+      { id: 'o1', orderNo: 'ORD-101', customer: 'Customer A', item: '10x Velvet Curtains (7ft)', total: 6500, advance: 2500, paid: false, date: t }
+    ]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { days: p.days || {}, orders: Array.isArray(p.orders) ? p.orders : [] };
+    }
+  } catch (e) {}
+  return defaultState();
+}
+
+let state = loadState();
+let calcExpr = '';
+let toastTimer = null;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+function fmt(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+function openM(id) { document.getElementById(id).classList.add('open'); }
+function closeM(id) { document.getElementById(id).classList.remove('open'); }
+
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  document.querySelectorAll('.nbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderAll();
+}
+
+function ensureDay(d) {
+  if (!state.days[d]) {
+    state.days[d] = { sales: [], expenses: [], onlineCash: 0, closingCash: 0, openingOverride: null, closed: false };
+  }
+  return state.days[d];
+}
+
+function getAutoOpeningCash(d) {
+  const dates = Object.keys(state.days).filter(k => k < d).sort();
+  if (!dates.length) return 0;
+  const prev = state.days[dates[dates.length - 1]];
+  return Number(prev && prev.closingCash ? prev.closingCash : 0);
+}
+
+function getEffectiveOpening(d) {
+  const day = ensureDay(d);
+  if (day.openingOverride !== null && day.openingOverride !== undefined && day.openingOverride !== '') {
+    return Number(day.openingOverride) || 0;
+  }
+  return getAutoOpeningCash(d);
+}
+
+function setToday() {
+  document.getElementById('curDate').value = todayStr();
+  renderAll();
+}
+function shiftDate(delta) {
+  const inp = document.getElementById('curDate');
+  const cur = inp.value || todayStr();
+  const dt = new Date(cur + 'T00:00:00');
+  dt.setDate(dt.getDate() + delta);
+  inp.value = dt.toISOString().slice(0, 10);
+  renderAll();
+}
+
+function onOpeningInput() {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  if (day.closed) return;
+  const val = document.getElementById('openingCashInput').value;
+  day.openingOverride = val === '' ? null : Math.max(0, Number(val) || 0);
+  saveState();
+  renderDailySummary(d);
+}
+
+function resetOpeningAuto() {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  if (day.closed) return showToast('Re-open day first');
+  day.openingOverride = null;
+  saveState();
+  renderDaily();
+  showToast('Opening cash reset to previous day closing');
+}
+
+function onCashAdjustInput() {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  if (day.closed) return;
+  day.onlineCash = Math.max(0, Number(document.getElementById('onlineCashInput').value) || 0);
+  day.closingCash = Math.max(0, Number(document.getElementById('closingCashInput').value) || 0);
+  saveState();
+  renderDailySummary(d);
+}
+
+function renderDaily() {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  const autoOpen = getAutoOpeningCash(d);
+  const hasOverride = day.openingOverride !== null && day.openingOverride !== undefined && day.openingOverride !== '';
+  const openVal = getEffectiveOpening(d);
+
+  const openInp = document.getElementById('openingCashInput');
+  openInp.value = openVal;
+  openInp.disabled = !!day.closed;
+  document.getElementById('resetOpenBtn').disabled = !!day.closed;
+  document.getElementById('openingHint').textContent = hasOverride ? `Manual (Auto: ${fmt(autoOpen)})` : `Auto from prev. day`;
+
+  const onInp = document.getElementById('onlineCashInput');
+  const clInp = document.getElementById('closingCashInput');
+  onInp.value = Number(day.onlineCash || 0);
+  clInp.value = Number(day.closingCash || 0);
+  onInp.disabled = !!day.closed;
+  clInp.disabled = !!day.closed;
+
+  document.getElementById('addSaleBtn').disabled = !!day.closed;
+  document.getElementById('addExpBtn').disabled = !!day.closed;
+  document.getElementById('dayLockTag').style.display = day.closed ? 'inline-block' : 'none';
+
+  document.getElementById('salesList').innerHTML = day.sales.length ? day.sales.map(s => `
+    <div class="row-item">
+      <div><strong>${esc(s.name)}</strong><br><small>Qty: ${s.qty} • ${fmt(s.amt)}</small></div>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn btn-o btn-xs" ${day.closed?'disabled':''} onclick="openEntryModal('sale','${s.id}')">✏️</button>
+        <button type="button" class="btn btn-d btn-xs" ${day.closed?'disabled':''} onclick="delEntry('sale','${s.id}')">🗑️</button>
+      </div>
+    </div>`).join('') : '<div class="empty">No sales added for this day.</div>';
+
+  document.getElementById('expensesList').innerHTML = day.expenses.length ? day.expenses.map(e => `
+    <div class="row-item">
+      <div><strong>${esc(e.name)}</strong><br><small>Qty: ${e.qty} • ${fmt(e.amt)}</small></div>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn btn-o btn-xs" ${day.closed?'disabled':''} onclick="openEntryModal('expense','${e.id}')">✏️</button>
+        <button type="button" class="btn btn-d btn-xs" ${day.closed?'disabled':''} onclick="delEntry('expense','${e.id}')">🗑️</button>
+      </div>
+    </div>`).join('') : '<div class="empty">No expenses added for this day.</div>';
+
+  renderDailySummary(d);
+}
+
+function renderDailySummary(d) {
+  const day = ensureDay(d);
+  const openCash = getEffectiveOpening(d);
+  const salesTotal = day.sales.reduce((a, b) => a + Number(b.amt || 0), 0);
+  const expTotal = day.expenses.reduce((a, b) => a + Number(b.amt || 0), 0);
+  const onlineCash = Number(day.onlineCash || 0);
+  const closeCash = Number(day.closingCash || 0);
+
+  const leftTotal = openCash + salesTotal;
+  const rightTotal = expTotal + onlineCash + closeCash;
+  const diff = leftTotal - rightTotal;
+
+  document.getElementById('sumOpenCash').textContent = fmt(openCash);
+  document.getElementById('sumSales').textContent = fmt(salesTotal);
+  document.getElementById('sumLeft').textContent = fmt(leftTotal);
+
+  document.getElementById('sumExp').textContent = fmt(expTotal);
+  document.getElementById('sumExp2').textContent = fmt(expTotal);
+  document.getElementById('sumOnline').textContent = fmt(onlineCash);
+  document.getElementById('sumCloseCash').textContent = fmt(closeCash);
+  document.getElementById('sumRight').textContent = fmt(rightTotal);
+
+  const box = document.getElementById('reconBox');
+  const title = document.getElementById('reconTitle');
+  const sub = document.getElementById('reconSub');
+  const closeBtn = document.getElementById('closeDayBtn');
+  const reopenBtn = document.getElementById('reopenDayBtn');
+
+  if (day.closed) {
+    box.className = 'recon closed';
+    title.textContent = '🔒 Day Sheet Closed & Balanced';
+    sub.textContent = `Left ${fmt(leftTotal)} = Right ${fmt(rightTotal)}`;
+    closeBtn.style.display = 'none';
+    reopenBtn.style.display = 'inline-flex';
+  } else if (diff === 0) {
+    box.className = 'recon ok';
+    title.textContent = '✅ Both Sides Balanced (₹0 Difference)';
+    sub.textContent = `Opening + Sales (${fmt(leftTotal)}) = Expenses + Online/UPI + Closing Cash (${fmt(rightTotal)})`;
+    closeBtn.style.display = 'inline-flex';
+    closeBtn.disabled = false;
+    reopenBtn.style.display = 'none';
+  } else {
+    box.className = 'recon bad';
+    title.textContent = `⚠️ Mismatch: ${diff > 0 ? 'Short on Right by ' : 'Extra on Right by '}${fmt(Math.abs(diff))}`;
+    sub.textContent = `Left ${fmt(leftTotal)} vs Right ${fmt(rightTotal)}`;
+    closeBtn.style.display = 'inline-flex';
+    closeBtn.disabled = true;
+    reopenBtn.style.display = 'none';
+  }
+}
+
+function closeDaySheet() {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  const diff = (getEffectiveOpening(d) + day.sales.reduce((a,b)=>a+(+b.amt||0),0)) -
+               (day.expenses.reduce((a,b)=>a+(+b.amt||0),0) + (+day.onlineCash||0) + (+day.closingCash||0));
+  if (diff !== 0) return showToast('Balance both sides before closing');
+  day.closed = true;
+  saveState();
+  renderDaily();
+  showToast('Day sheet closed');
+}
+
+function reopenDaySheet() {
+  const d = document.getElementById('curDate').value || todayStr();
+  ensureDay(d).closed = false;
+  saveState();
+  renderDaily();
+  showToast('Day sheet re-opened');
+}
+
+function openEntryModal(type, editId) {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  if (day.closed) return showToast('Day is closed');
+  const arr = type === 'sale' ? day.sales : day.expenses;
+  const item = editId ? arr.find(x => x.id === editId) : null;
+  document.getElementById('entryType').value = type;
+  document.getElementById('entryEditId').value = item ? item.id : '';
+  document.getElementById('entryTitle').textContent = item ? (type==='sale'?'Edit Sale':'Edit Expense') : (type==='sale'?'Add Sale':'Add Expense');
+  document.getElementById('entryName').value = item ? item.name : '';
+  document.getElementById('entryQty').value = item ? item.qty : 1;
+  document.getElementById('entryAmt').value = item ? item.amt : '';
+  openM('entryModal');
+}
+
+function saveEntry() {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  const type = document.getElementById('entryType').value;
+  const editId = document.getElementById('entryEditId').value;
+  const name = document.getElementById('entryName').value.trim();
+  const qty = Math.max(1, Number(document.getElementById('entryQty').value) || 1);
+  const amt = Number(document.getElementById('entryAmt').value) || 0;
+  if (!name || amt <= 0) return showToast('Enter name and amount');
+  const arr = type === 'sale' ? day.sales : day.expenses;
+  if (editId) {
+    const idx = arr.findIndex(x => x.id === editId);
+    if (idx !== -1) arr[idx] = { ...arr[idx], name, qty, amt };
+  } else {
+    arr.push({ id: (type==='sale'?'s_':'e_') + Date.now(), name, qty, amt });
+  }
+  saveState();
+  closeM('entryModal');
+  renderDaily();
+  showToast('Saved');
+}
+
+function delEntry(type, id) {
+  const d = document.getElementById('curDate').value || todayStr();
+  const day = ensureDay(d);
+  if (day.closed) return;
+  if (type === 'sale') day.sales = day.sales.filter(x => x.id !== id);
+  else day.expenses = day.expenses.filter(x => x.id !== id);
+  saveState();
+  renderDaily();
+  showToast('Deleted');
+}
+
+/* ORDERS */
+function openOrderModal(editId) {
+  const o = editId ? state.orders.find(x => x.id === editId) : null;
+  document.getElementById('orderEditId').value = o ? o.id : '';
+  document.getElementById('orderTitle').textContent = o ? 'Edit Order' : 'New Order';
+  document.getElementById('ordNo').value = o ? o.orderNo : 'ORD-' + (100 + state.orders.length + 1);
+  document.getElementById('ordCust').value = o ? o.customer : '';
+  document.getElementById('ordItem').value = o ? o.item : '';
+  document.getElementById('ordTotal').value = o ? o.total : '';
+  document.getElementById('ordAdv').value = o ? o.advance : 0;
+  openM('orderModal');
+}
+
+function saveOrder() {
+  const orderNo = document.getElementById('ordNo').value.trim();
+  const customer = document.getElementById('ordCust').value.trim();
+  const item = document.getElementById('ordItem').value.trim();
+  const total = Number(document.getElementById('ordTotal').value) || 0;
+  const advance = Math.max(0, Number(document.getElementById('ordAdv').value) || 0);
+  if (!orderNo || !customer || !item || total <= 0) return showToast('Fill all required order fields');
+  const editId = document.getElementById('orderEditId').value;
+  if (editId) {
+    const idx = state.orders.findIndex(x => x.id === editId);
+    if (idx !== -1) state.orders[idx] = { ...state.orders[idx], orderNo, customer, item, total, advance };
+  } else {
+    state.orders.unshift({ id: 'o_' + Date.now(), orderNo, customer, item, total, advance, paid: advance >= total, date: todayStr() });
+  }
+  saveState();
+  closeM('orderModal');
+  renderOrders();
+  showToast('Order saved');
+}
+
+function markOrderPaid(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const rem = Math.max(0, Number(o.total || 0) - Number(o.advance || 0));
+  o.paid = true;
+  if (rem > 0) {
+    const d = document.getElementById('curDate').value || todayStr();
+    const day = ensureDay(d);
+    if (!day.closed) {
+      day.sales.push({ id: 's_' + Date.now(), name: `${o.orderNo} Balance (${o.customer})`, qty: 1, amt: rem });
+    }
+  }
+  saveState();
+  renderOrders();
+  renderDaily();
+  showToast('Order marked PAID');
+}
+
+function delOrder(id) {
+  state.orders = state.orders.filter(x => x.id !== id);
+  saveState();
+  renderOrders();
+  showToast('Order deleted');
+}
+
+function renderOrders() {
+  const q = (document.getElementById('ordSearch').value || '').trim().toLowerCase();
+  const f = document.getElementById('ordFilter').value;
+  let list = [...state.orders];
+  if (f === 'pending') list = list.filter(o => !o.paid);
+  if (f === 'paid') list = list.filter(o => !!o.paid);
+  if (q) list = list.filter(o => `${o.orderNo} ${o.customer} ${o.item}`.toLowerCase().includes(q));
+  document.getElementById('ordersList').innerHTML = list.length ? list.map(o => {
+    const bal = o.paid ? 0 : Math.max(0, Number(o.total || 0) - Number(o.advance || 0));
+    return `<div class="order-card ${o.paid?'paid':'pending'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong>${esc(o.orderNo)} • ${esc(o.customer)}</strong>
+        <span class="pill ${o.paid?'paid':'pending'}">${o.paid?'PAID':'PENDING'}</span>
+      </div>
+      <div style="font-size:12.5px;margin-top:4px;">${esc(o.item)}</div>
+      <div style="font-size:12px;margin-top:6px;">Total: <b>${fmt(o.total)}</b> • Advance: <b>${fmt(o.advance)}</b> • Balance: <b style="color:${bal?'var(--warn)':'var(--success)'};">${fmt(bal)}</b></div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+        ${!o.paid?`<button type="button" class="btn btn-s btn-xs" onclick="markOrderPaid('${o.id}')">✅ Mark Full Paid</button>`:''}
+        <button type="button" class="btn btn-o btn-xs" onclick="openOrderModal('${o.id}')">✏️ Edit</button>
+        <button type="button" class="btn btn-d btn-xs" onclick="delOrder('${o.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">No orders found.</div>';
+}
+
+/* REPORTS */
+function renderReports() {
+  const dates = Object.keys(state.days).sort().reverse();
+  const t = todayStr();
+  const d7 = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+  const mPrefix = t.slice(0, 7);
+  let todayS = 0, weekS = 0, monthS = 0;
+  dates.forEach(d => {
+    const s = state.days[d].sales.reduce((a,b)=>a+(+b.amt||0),0);
+    if (d === t) todayS += s;
+    if (d >= d7) weekS += s;
+    if (d.startsWith(mPrefix)) monthS += s;
+  });
+  document.getElementById('repToday').textContent = fmt(todayS);
+  document.getElementById('repWeek').textContent = fmt(weekS);
+  document.getElementById('repMonth').textContent = fmt(monthS);
+  document.getElementById('repBody').innerHTML = dates.length ? dates.map(d => {
+    const day = state.days[d];
+    const openC = getEffectiveOpening(d);
+    const s = day.sales.reduce((a,b)=>a+(+b.amt||0),0);
+    const e = day.expenses.reduce((a,b)=>a+(+b.amt||0),0);
+    const on = Number(day.onlineCash || 0);
+    const cl = Number(day.closingCash || 0);
+    return `<tr><td>${d}</td><td>${fmt(openC)}</td><td>${fmt(s)}</td><td>${fmt(e)}</td><td>${fmt(on)}</td><td>${fmt(cl)}</td><td>${day.closed?'🔒 Closed':'Open'}</td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="empty">No records yet.</td></tr>';
+}
+
+/* CALCULATOR */
+function openCalc() { calcExpr = ''; document.getElementById('cExpr').textContent=''; document.getElementById('cVal').textContent='0'; openM('calcModal'); }
+function cIn(v) { calcExpr += v; document.getElementById('cExpr').textContent = calcExpr; document.getElementById('cVal').textContent = calcExpr; }
+function cClr() { calcExpr = ''; document.getElementById('cExpr').textContent=''; document.getElementById('cVal').textContent='0'; }
+function cBack() { calcExpr = calcExpr.slice(0,-1); document.getElementById('cVal').textContent = calcExpr || '0'; }
+function cEq() {
+  try {
+    const clean = calcExpr.replace(/[^0-9+\-*/.%]/g,'').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+    const r = Function('"use strict";return (' + clean + ')')();
+    if (isFinite(r)) { calcExpr = String(Math.round(r*10000)/10000); document.getElementById('cVal').textContent = calcExpr; }
+  } catch (e) { showToast('Invalid expression'); }
+}
+function copyCalc() { navigator.clipboard?.writeText(document.getElementById('cVal').textContent); showToast('Copied'); }
+
+/* BACKUP / RESTORE */
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = u; a.download = `Roznamcha_Backup_${todayStr()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 3000);
+  showToast('Backup downloaded');
+}
+function importBackup(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const p = JSON.parse(e.target.result);
+      if (p && p.days) { state = { days: p.days, orders: Array.isArray(p.orders)?p.orders:[] }; saveState(); renderAll(); showToast('Backup restored'); }
+    } catch (err) { showToast('Invalid backup file'); }
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+
+function renderAll() {
+  renderDaily();
+  renderOrders();
+  renderReports();
+}
+
+document.getElementById('curDate').value = todayStr();
+renderAll();
+</script>
+</body>
+</html>
